@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # My Destination - Airbnb Clone
 
 A full-stack Airbnb clone built with Node.js, Express, MongoDB, EJS, and Cloudinary!
@@ -37,3 +38,7 @@ A full-stack Airbnb clone built with Node.js, Express, MongoDB, EJS, and Cloudin
 
 ## License
 ISC
+=======
+# My-Destination
+A full-stack Airbnb clone built with Node.js, Express, MongoDB, EJS, and Cloudinary!
+>>>>>>> dfae8fa0619ec05c9ad5c7d442ee2de85325a0b5
