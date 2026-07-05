@@ -1,0 +1,69 @@
+
+<% layout("/layouts/boilerplate") %>
+<section class="hero-banner">
+  <div class="hero-overlay"></div>
+  <div class="hero-panel container">
+    <div class="hero-copy">
+      <p class="hero-pill"><i class="fa-solid fa-compass"></i> Find your perfect stay</p>
+      <h1>Luxury homes and adventures around the world.</h1>
+      <p>Anywhere • Any week • Add guests</p>
+      <form class="hero-search" action="/listings" method="GET">
+        <input name="q" type="search" value="<%= typeof q !== 'undefined' ? q : '' %>" placeholder="Anywhere | Any week | Add guests">
+        <button type="submit">Search</button>
+      </form>
+      <div class="filter-chips" aria-label="Trending filters">
+        <button type="button">🏖 Beach</button>
+        <button type="button">⛰ Mountain</button>
+        <button type="button">🏡 Cabin</button>
+        <button type="button">🏙 City</button>
+        <button type="button">🌴 Tropical</button>
+      </div>
+    </div>
+  </div>
+  <div class="stats-row container">
+    <div class="stat-card">
+      <strong>10K+</strong>
+      <span>Properties</span>
+    </div>
+    <div class="stat-card">
+      <strong>120+</strong>
+      <span>Countries</span>
+    </div>
+    <div class="stat-card">
+      <strong>50K+</strong>
+      <span>Guests</span>
+    </div>
+    <div class="stat-card">
+      <strong>4.9</strong>
+      <span>Average rating</span>
+    </div>
+  </div>
+</section>
+
+<section class="section-listings container">
+  <div class="section-heading">
+    <div>
+      <h2>Featured stays</h2>
+      <p>Handpicked destinations loved by travelers.</p>
+    </div>
+  </div>
+
+  <div class="listing-grid">
+    <% allListings.forEach(listing => { %>
+      <a href="/listings/<%= listing._id %>" class="card-listing animate-fade-up">
+        <div class="card-media">
+          <img src="<%= listing.image.url %>" alt="<%= listing.title %>">
+          <button type="button" class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          <span class="rating-pill"><i class="fa-solid fa-star"></i> 4.9</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title"><%= listing.title %></h3>
+          <p class="card-text"><i class="fa-solid fa-location-dot"></i> <%= listing.location %>, <%= listing.country %></p>
+          <div class="card-footer">
+            <span class="price">₹ <%= (listing.price || 0).toLocaleString('en-IN') %> <span>/ night</span></span>
+          </div>
+        </div>
+      </a>
+    <% }) %>
+  </div>
+</section>

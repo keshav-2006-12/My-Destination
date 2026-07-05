@@ -1,0 +1,41 @@
+
+<nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/">
+      <span class="brand-icon"><i class="fa-solid fa-compass"></i></span>
+      <span class="brand-text">My Destination</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="navbar-search">
+      <form action="/listings" method="GET" class="search-inline">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input name="q" type="search" placeholder="Anywhere | Any week | Add guests" value="">
+      </form>
+    </div>
+    <div class="navbar-actions">
+      <a class="nav-link" href="/listings/new">Become Host</a>
+      <% if (currentUser) { %>
+        <a class="nav-link" href="/my-bookings">My Bookings</a>
+        <a class="nav-link" href="/messages">Messages</a>
+      <% } %>
+      <button type="button" class="icon-btn" aria-label="Notifications"><i class="fa-regular fa-bell"></i></button>
+      <% if (currentUser) { %>
+        <form method="POST" action="/logout" style="display:inline-block;">
+          <button type="submit" class="icon-btn" aria-label="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
+        </form>
+        <a class="profile-pill" href="#">
+          <i class="fa-solid fa-user"></i>
+          <span><%= currentUser.username %></span>
+        </a>
+      <% } else { %>
+        <a class="profile-pill" href="/login">
+          <i class="fa-solid fa-user"></i>
+          <span>Login</span>
+        </a>
+      <% } %>
+    </div>
+    <div class="navbar-collapse-spacer"></div>
+  </div>
+</nav>

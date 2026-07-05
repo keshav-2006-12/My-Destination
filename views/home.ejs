@@ -1,0 +1,41 @@
+<% layout("/layouts/boilerplate") %>
+<section class="home-hero">
+  <div class="home-hero-content container">
+    <p class="hero-pill"><i class="fa-solid fa-compass"></i> Discover your next destination</p>
+    <h1>Live anywhere in the world.</h1>
+    <p class="hero-copy">From beachfront villas to luxury resorts, find unforgettable stays crafted for every journey.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/listings">Explore listings</a>
+      <a class="btn btn-outline-primary" href="/listings/new">List your property</a>
+    </div>
+  </div>
+</section>
+
+<section class="section-listings container">
+  <div class="section-heading">
+    <div>
+      <h2>Top stays right now</h2>
+      <p>Select from the most popular listings guests love.</p>
+    </div>
+    <a class="btn btn-outline-primary" href="/listings">View all listings</a>
+  </div>
+
+  <div class="listing-grid">
+    <% topListings.forEach(listing => { %>
+      <a href="/listings/<%= listing._id %>" class="card-listing">
+        <div class="card-media">
+          <img src="<%= listing.image.url %>" alt="<%= listing.title %>">
+          <button type="button" class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          <span class="rating-pill"><i class="fa-solid fa-star"></i> 4.9</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title"><%= listing.title %></h3>
+          <p class="card-text"><i class="fa-solid fa-location-dot"></i> <%= listing.location %>, <%= listing.country %></p>
+          <div class="card-footer">
+            <span class="price">₹ <%= (listing.price || 0).toLocaleString('en-IN') %> <span>/ night</span></span>
+          </div>
+        </div>
+      </a>
+    <% }) %>
+  </div>
+</section>

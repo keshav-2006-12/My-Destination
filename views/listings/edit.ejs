@@ -1,0 +1,88 @@
+<% layout("/layouts/boilerplate") %>
+<section class="listing-form-page">
+  <div class="form-container">
+    <div class="form-header">
+      <a href="/listings/<%= myListing._id %>" class="back-btn">
+        <i class="fa-solid fa-arrow-left"></i> Back
+      </a>
+      <h1>Edit listing details</h1>
+      <p>Update your property information to keep it fresh and attractive</p>
+    </div>
+
+    <form method="POST" action="/listings/<%= myListing._id %>?_method=PUT" class="listing-form" novalidate enctype="multipart/form-data">
+      <div class="form-section">
+        <h3><i class="fa-solid fa-file-lines"></i> Basic Information</h3>
+        
+        <div class="form-group">
+          <label for="title" class="form-label">
+            <i class="fa-solid fa-heading"></i> Title
+          </label>
+          <input id="title" name="myListing[title]" value="<%= myListing.title %>" type="text" class="form-input" required />
+        </div>
+
+        <div class="form-group">
+          <label for="description" class="form-label">
+            <i class="fa-solid fa-align-left"></i> Description
+          </label>
+          <textarea id="description" name="myListing[description]" class="form-textarea" rows="5" required><%= myListing.description %></textarea>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3><i class="fa-solid fa-image"></i> Media</h3>
+        
+        <% if (myListing.image && myListing.image.url) { %>
+          <div class="form-group">
+            <label class="form-label">
+              <i class="fa-solid fa-image"></i> Current Image
+            </label>
+            <img src="<%= myListing.image.url %>" alt="Current listing image" class="current-image" style="max-width: 300px; margin-bottom: 10px; border-radius: 8px;" />
+          </div>
+        <% } %>
+        
+        <div class="form-group">
+          <label for="image" class="form-label">
+            <i class="fa-solid fa-upload"></i> Upload New Image (optional)
+          </label>
+          <input id="image" name="myListing[image]" type="file" class="form-input" accept="image/*" />
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3><i class="fa-solid fa-map-location-dot"></i> Location & Price</h3>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="price" class="form-label">
+              <i class="fa-solid fa-indian-rupee-sign"></i> Price per night
+            </label>
+            <input id="price" name="myListing[price]" value="<%= myListing.price %>" type="number" class="form-input" required />
+          </div>
+
+          <div class="form-group">
+            <label for="country" class="form-label">
+              <i class="fa-solid fa-earth-americas"></i> Country
+            </label>
+            <input id="country" name="myListing[country]" value="<%= myListing.country %>" type="text" class="form-input" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="location" class="form-label">
+            <i class="fa-solid fa-location-dot"></i> Location
+          </label>
+          <input id="location" name="myListing[location]" value="<%= myListing.location %>" type="text" class="form-input" required />
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <a href="/listings/<%= myListing._id %>" class="cancel-btn">
+          <i class="fa-solid fa-times"></i> Cancel
+        </a>
+        <button type="submit" class="submit-btn">
+          <i class="fa-solid fa-save"></i> Save changes
+        </button>
+      </div>
+    </form>
+  </div>
+</section>

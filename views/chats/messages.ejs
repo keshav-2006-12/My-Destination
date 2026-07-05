@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Messages</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../includes/navbar') %>
+    <div class="container">
+        <h1 class="page-title">My Messages</h1>
+        <% if (conversations.length === 0) { %>
+            <div class="empty-state">
+                <p>No messages yet.</p>
+            </div>
+        <% } else { %>
+            <div class="conversations-list">
+                <% conversations.forEach((conv) => { %>
+                    <a href="/messages/<%= conv.listing._id %>/<%= conv.otherUser._id %>" class="conversation-card">
+                        <div class="conv-listing">
+                            <h3><%= conv.listing.title %></h3>
+                            <p>with <%= conv.otherUser.username %></p>
+                        </div>
+                        <div class="conv-preview">
+                            <p><%= conv.messages[0].content.substring(0, 50) %>...</p>
+                        </div>
+                    </a>
+                <% }) %>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>

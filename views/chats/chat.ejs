@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat with <%= otherUser.username %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../includes/navbar') %>
+    <div class="container">
+        <div class="chat-header">
+            <h1>Chat about <%= listing.title %></h1>
+            <p>with <%= otherUser.username %></p>
+        </div>
+        <div id="messages-container" class="chat-messages">
+            <% messages.forEach(msg => { %>
+                <div class="message <%= msg.sender._id.toString() === currentUser._id.toString() ? 'message-sent' : 'message-received' %>">
+                    <span class="message-author"><%= msg.sender.username %></span>
+                    <span class="message-time"><%= new Date(msg.createdAt).toLocaleTimeString() %></span>
+                    <p><%= msg.content %></p>
+                </div>
+            <% }) %>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="message-input" placeholder="Type your message...">
+            <button id="send-button">Send</button>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        const listingId = "<%= listing._id %>";
+        const senderId = "<%= currentUser._id %>";
+        const receiverId = "<%= otherUser._id %>";
+
+        // Join the room
+        socket.emit("join-room", senderId);
+
+        // Scroll to bottom of messages
+        const messagesContainer = document.getElementById("messages-container");
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+        // Send message
+        const messageInput = document.getElementById("message-input");
+        const sendButton = document.getElementById("send-button");
+
+        function sendMessage() {
+            const content = messageInput.value.trim();
+            if (content) {
+                socket.emit("send-message", {
+                    listingId,
+                    senderId,
+                    receiverId,
+                    content
+                });
+                messageInput.value = "";
+            }
+        }
+
+        sendButton.addEventListener("click", sendMessage);
+        messageInput.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") sendMessage();
+        });
+
+        // Receive new messages
+        socket.on("new-message", (msg) => {
+            // Check if this message is for this chat
+            if (msg.listing === listingId && 
+                ((msg.sender === senderId && msg.receiver === receiverId) || 
+                 (msg.sender === receiverId && msg.receiver === senderId))) {
+                const messageDiv = document.createElement("div");
+                messageDiv.className = `message ${msg.sender === senderId ? 'message-sent' : 'message-received'}`;
+                messageDiv.innerHTML = `
+                    <span class="message-author">${msg.sender === senderId ? 'You' : '<%= otherUser.username %>'}</span>
+                    <span class="message-time">${new Date(msg.createdAt).toLocaleTimeString()}</span>
+                    <p>${msg.content}</p>
+                `;
+                messagesContainer.appendChild(messageDiv);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<% layout("/layouts/boilerplate") %>
+<section class="show-page container">
+  <div class="page-header">
+    <a href="/listings" class="back-link">
+      <i class="fa-solid fa-arrow-left"></i> Back to listings
+    </a>
+    <h1 class="listing-title"><%= myListing.title %></h1>
+    <p class="listing-location">
+      <i class="fa-solid fa-location-dot"></i> <%= myListing.location %>, <%= myListing.country %>
+    </p>
+  </div>
+
+  <div class="show-content">
+    <div class="image-section">
+      <img src="<%= myListing.image.url %>" alt="<%= myListing.title %>">
+    </div>
+
+    <div class="details-section">
+      <div class="price-card">
+        <div class="price-header">
+          <span class="price-amount">₹ <%= myListing.price.toLocaleString('en-IN') %></span>
+          <span class="price-period">/ night</span>
+        </div>
+        <div class="rating">
+          <i class="fa-solid fa-star"></i> 4.9 ·
+          <span class="reviews-count"><%= myListing.reviews.length %> reviews</span>
+        </div>
+        
+        <form class="booking-form" method="POST" action="/listings/<%= myListing._id %>/book">
+          <div class="date-inputs">
+            <div class="input-group">
+              <label for="checkIn">Check-in</label>
+              <input type="date" id="checkIn" name="checkIn" required>
+            </div>
+            <div class="input-group">
+              <label for="checkOut">Check-out</label>
+              <input type="date" id="checkOut" name="checkOut" required>
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="guests">Guests</label>
+            <input type="number" id="guests" name="guests" min="1" value="1" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-book">
+            <i class="fa-solid fa-calendar-check"></i> Reserve
+          </button>
+        </form>
+
+        <% if (currentUser && myListing.owner && myListing.owner._id && currentUser._id && currentUser._id.toString() === myListing.owner._id.toString()) { %>
+          <div class="owner-actions">
+            <a href="/listings/<%= myListing._id %>/edit" class="btn btn-outline-primary">
+              <i class="fa-solid fa-pen-to-square"></i> Edit
+            </a>
+            <form method="POST" action="/listings/<%= myListing._id %>?_method=DELETE" class="delete-form">
+              <button type="submit" class="btn btn-danger">
+                <i class="fa-solid fa-trash"></i> Delete
+              </button>
+            </form>
+          </div>
+        <% } %>
+      </div>
+
+      <div class="info-card">
+        <h3>Hosted by <%= myListing.owner ? myListing.owner.username : 'Unknown' %></h3>
+        <p><%= myListing.description %></p>
+        <% if (currentUser && myListing.owner && myListing.owner._id && currentUser._id && currentUser._id.toString() !== myListing.owner._id.toString()) { %>
+          <a href="/messages/<%= myListing._id %>/<%= myListing.owner._id %>" class="btn btn-outline-primary" style="margin-top: 15px;">
+            <i class="fa-solid fa-message"></i> Contact Owner
+          </a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+  <div class="reviews-section">
+    <h2>Reviews (<%= myListing.reviews.length %>)</h2>
+    
+    <% if (currentUser) { %>
+      <form method="POST" action="/listings/<%= myListing._id %>/reviews" class="review-form">
+        <div class="rating-input">
+          <label for="rating">Rating:</label>
+          <div class="stars">
+            <% for (let i = 5; i >= 1; i--) { %>
+              <input type="radio" id="star<%= i %>" name="rating" value="<%= i %>" required>
+              <label for="star<%= i %>"><i class="fa-solid fa-star"></i></label>
+            <% } %>
+          </div>
+        </div>
+        <textarea name="body" placeholder="Write your review..." rows="4" required></textarea>
+        <button type="submit" class="btn btn-primary">Submit Review</button>
+      </form>
+    <% } %>
+
+    <div class="reviews-list">
+      <% myListing.reviews.forEach(review => { %>
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-author">
+              <i class="fa-solid fa-user-circle"></i>
+              <span><%= review.author ? review.author.username : 'Anonymous' %></span>
+            </div>
+            <div class="review-rating">
+              <% for (let i = 0; i < review.rating; i++) { %>
+                <i class="fa-solid fa-star"></i>
+              <% } %>
+              <% for (let i = review.rating; i < 5; i++) { %>
+                <i class="fa-regular fa-star"></i>
+              <% } %>
+            </div>
+          </div>
+          <p class="review-body"><%= review.body %></p>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
